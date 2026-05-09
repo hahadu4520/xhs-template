@@ -1,0 +1,27 @@
+{
+  "name": "xhs-template",
+  "version": "1.0.0",
+  "description": "Markdown to Xiaohongshu (RED) image post generator with multiple visual themes",
+  "main": "generate.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "build": "node generate.js content.json ./output",
+    "example": "node md_to_json.js articles/example.md content.json && node generate.js content.json ./output"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "red",
+    "image-generation",
+    "markdown",
+    "puppeteer",
+    "social-media",
+    "content-creation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}

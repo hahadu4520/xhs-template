@@ -1,0 +1,30 @@
+{
+  "name": "retro-magazine",
+  "displayName": "复古杂志风（Retro Magazine）",
+  "description": "米黄底 + 衬线字体 + 红色装饰，老式杂志/文艺账号风格",
+  "colors": {
+    "background": "#f4ead5",
+    "textPrimary": "#2b2118",
+    "textSecondary": "#5c3a1f",
+    "accent": "#a8341c",
+    "muted": "#7a5c3f"
+  },
+  "fonts": {
+    "title": "'Songti SC', 'STSong', 'SimSun', serif",
+    "heading": "'Songti SC', 'STSong', 'SimSun', serif",
+    "body": "'Songti SC', 'STSong', 'SimSun', serif"
+  },
+  "sizes": {
+    "title": 48,
+    "heading": 36,
+    "body": 22,
+    "meta": 18,
+    "lineHeight": 1.75,
+    "paragraphGap": 34
+  },
+  "decoration": {
+    "titleUnderline": "double-line",
+    "headingUnderline": "thin-accent-line",
+    "imageStyle": "border-frame"
+  }
+}

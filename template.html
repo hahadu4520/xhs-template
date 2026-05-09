@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style id="theme-style">
+  /* This block is dynamically rebuilt by applyTheme() based on window.__THEME__ */
+</style>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    gap: 30px;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Off-screen measurement container, visually identical to .page */
+  #measure {
+    width: 1080px;
+    padding: 110px 110px;
+    position: absolute;
+    left: -9999px;
+  }
+  /* Final output pages */
+  .page {
+    width: 1080px;
+    height: 1440px;
+    padding: 110px 110px 50px 110px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page.has-bleed { padding-bottom: 0; }
+
+  /* Header (avatar + name + date) — shared by #measure and .page */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 80px;
+  }
+  .avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .author-info { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Image block — shared, dimensions independent of theme */
+  .img-block {
+    width: 100%;
+    height: 500px;
+    margin-top: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    display: block;
+  }
+  .img-block img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .img-block.bleed-bottom {
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  #measure .img-block.bleed-bottom {
+    margin-bottom: -50px;
+  }
+
+  /* First-block margin reset */
+  #measure p:first-child,
+  #measure .header + p,
+  #measure .heading:first-child,
+  #measure .header + .heading,
+  #measure .title:first-child,
+  #measure .header + .title,
+  .page .header + .heading,
+  .page > .heading:first-child,
+  .page .header + .img-block,
+  .page > .img-block:first-child {
+    margin-top: 0;
+  }
+  .page p + p { margin-top: var(--paragraph-gap, 36px); }
+  #measure p { margin-top: var(--paragraph-gap, 36px); }
+</style>
+</head>
+<body>
+
+<div id="measure"></div>
+<div id="output"></div>
+
+<script>
+// Page geometry constants (do not change unless you understand the pagination logic)
+const CONFIG = {
+  pageHeight: 1440,
+  pagePaddingTop: 110,
+  pagePaddingBottom: 50,
+  headerExtraMargin: 80,
+};
+
+// Apply theme: build CSS rules from theme JSON and inject into <style id="theme-style">
+function applyTheme(theme) {
+  const c = theme.colors;
+  const f = theme.fonts;
+  const s = theme.sizes;
+  const d = theme.decoration || {};
+
+  // Decoration styles
+  const titleUnderline = buildUnderline(d.titleUnderline, c.accent);
+  const headingUnderline = buildUnderline(d.headingUnderline, c.accent);
+  const imageStyle = buildImageStyle(d.imageStyle);
+
+  const css = `
+    body {
+      background: ${c.background};
+      font-family: ${f.body};
+    }
+    #measure, .page {
+      background: ${c.background};
+    }
+    :root {
+      --paragraph-gap: ${s.paragraphGap}px;
+    }
+
+    /* Avatar border uses muted color */
+    .avatar { border: 2px solid ${c.muted}; }
+
+    /* Author name & date */
+    .author-name {
+      font-family: ${f.heading};
+      font-size: ${s.title}px;
+      font-weight: 700;
+      color: ${c.textPrimary};
+    }
+    .post-date {
+      font-size: ${s.meta + 10}px;
+      color: ${c.muted};
+      letter-spacing: 1px;
+    }
+
+    /* Body paragraphs */
+    .page p, #measure p {
+      font-family: ${f.body};
+      font-size: ${s.body + 13}px;
+      line-height: ${s.lineHeight};
+      color: ${c.textPrimary};
+      font-weight: 400;
+      letter-spacing: 1.5px;
+    }
+
+    /* Section heading */
+    .page .heading, #measure .heading {
+      font-family: ${f.heading};
+      font-size: ${s.heading}px;
+      font-weight: 700;
+      color: ${c.textSecondary};
+      letter-spacing: 3px;
+      margin-top: 90px;
+      margin-bottom: 56px;
+      padding-bottom: 18px;
+      ${headingUnderline}
+      display: inline-block;
+    }
+
+    /* Main title */
+    .page .title, #measure .title {
+      font-family: ${f.title};
+      font-size: ${s.title}px;
+      font-weight: 700;
+      color: ${c.textSecondary};
+      letter-spacing: 4px;
+      margin-bottom: 56px;
+      padding-bottom: 24px;
+      ${titleUnderline}
+      display: inline-block;
+    }
+
+    /* Image block decoration */
+    ${imageStyle}
+
+    /* Decorative top line on each page */
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 80px; right: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, ${c.muted}, transparent);
+      opacity: 0.5;
+    }
+  `;
+
+  document.getElementById('theme-style').textContent = css;
+}
+
+function buildUnderline(style, accent) {
+  switch (style) {
+    case 'thick-gold-line':
+      return `border-bottom: 4px solid ${accent};`;
+    case 'thin-gold-line':
+      return `border-bottom: 3px solid ${accent};`;
+    case 'thin-black-line':
+      return `border-bottom: 2px solid ${accent};`;
+    case 'thick-accent-line':
+      return `border-bottom: 4px solid ${accent};`;
+    case 'thin-accent-line':
+      return `border-bottom: 2px solid ${accent};`;
+    case 'left-bar':
+      return `border-left: 6px solid ${accent}; padding-left: 20px;`;
+    case 'wavy-pink-line':
+      return `border-bottom: 3px dashed ${accent};`;
+    case 'dot-pattern':
+      return `border-bottom: 3px dotted ${accent};`;
+    case 'double-line':
+      return `border-bottom: 6px double ${accent};`;
+    case 'none':
+      return '';
+    default:
+      return `border-bottom: 3px solid ${accent};`;
+  }
+}
+
+function buildImageStyle(style) {
+  switch (style) {
+    case 'rounded-shadow':
+      return `.img-block { border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }`;
+    case 'extra-rounded-shadow':
+      return `.img-block { border-radius: 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.10); }`;
+    case 'no-radius':
+      return `.img-block { border-radius: 0; box-shadow: none; }`;
+    case 'border-frame':
+      return `.img-block { border-radius: 4px; border: 8px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }`;
+    default:
+      return `.img-block { border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }`;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const data = window.__CONTENT__;
+  const theme = window.__THEME__;
+  if (!data) { console.error('No content data found'); return; }
+  if (!theme) { console.error('No theme data found'); return; }
+
+  applyTheme(theme);
+
+  const measure = document.getElementById('measure');
+  const output = document.getElementById('output');
+  const usable = CONFIG.pageHeight - CONFIG.pagePaddingTop - CONFIG.pagePaddingBottom;
+
+  // Step 1: Measure header height
+  measure.innerHTML = `
+    <div class="header">
+      <img class="avatar" src="${data.avatar}">
+      <div class="author-info">
+        <div class="author-name">${data.authorName}</div>
+        <div class="post-date">${data.postDate}</div>
+      </div>
+    </div>
+  `;
+  const headerHeight = measure.querySelector('.header').offsetHeight + CONFIG.headerExtraMargin;
+
+  // Normalize blocks
+  const normalizedBlocks = data.blocks.map(b => {
+    if (b.type === 'title' || b.type === 'heading' || b.type === 'p' || b.type === 'image') {
+      return b;
+    }
+    return { type: 'p', text: b.text };
+  });
+
+  const buildEl = (b, opts = {}) => {
+    if (b.type === 'image') {
+      const wrap = document.createElement('div');
+      wrap.className = 'img-block' + (opts.bleedBottom ? ' bleed-bottom' : '');
+      const img = document.createElement('img');
+      img.src = b.src;
+      if (b.alt) img.alt = b.alt;
+      wrap.appendChild(img);
+      return wrap;
+    }
+    const isHeadingOrTitle = b.type === 'title' || b.type === 'heading';
+    const el = document.createElement(isHeadingOrTitle ? 'div' : 'p');
+    if (isHeadingOrTitle) el.className = b.type;
+    el.textContent = b.text;
+    return el;
+  };
+
+  // Step 2: Measure each block
+  measure.innerHTML = '';
+  const blockEls = [];
+  normalizedBlocks.forEach(b => {
+    const el = buildEl(b);
+    measure.appendChild(el);
+    blockEls.push(el);
+  });
+
+  // Wait for images to load
+  const imgs = Array.from(measure.querySelectorAll('img'));
+  await Promise.all(imgs.map(img => {
+    if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
+    return new Promise(resolve => {
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    });
+  }));
+
+  const blockHeights = blockEls.map((el) => {
+    const cs = window.getComputedStyle(el);
+    const mt = parseFloat(cs.marginTop) || 0;
+    const mb = parseFloat(cs.marginBottom) || 0;
+    const h = el.offsetHeight;
+    return { height: h, marginTop: mt, marginBottom: mb, totalFirst: h + mb, totalSubsequent: h + mt + mb };
+  });
+
+  // Step 3: Auto-paginate
+  const pages = [];
+  let currentPage = { hasHeader: true, blockIndices: [] };
+  let used = 0;
+  const cap = (pg) => usable - (pg.hasHeader ? headerHeight : 0);
+  let isFirstOnPage = true;
+  const BLEED_SAVE = 50;
+
+  for (let i = 0; i < blockHeights.length; i++) {
+    const b = blockHeights[i];
+    const block = normalizedBlocks[i];
+    const needed = isFirstOnPage ? b.totalFirst : b.totalSubsequent;
+
+    const isHeadingLike = block.type === 'title' || block.type === 'heading';
+    if (isHeadingLike && i + 1 < blockHeights.length) {
+      const nextB = blockHeights[i + 1];
+      const combo = needed + nextB.totalSubsequent;
+      if (used + combo > cap(currentPage) && currentPage.blockIndices.length > 0) {
+        pages.push(currentPage);
+        currentPage = { hasHeader: false, blockIndices: [i] };
+        used = b.totalFirst;
+        isFirstOnPage = false;
+        continue;
+      }
+    }
+
+    let effectiveNeeded = needed;
+    let effectiveCap = cap(currentPage);
+    if (block.type === 'image') {
+      effectiveCap = cap(currentPage) + BLEED_SAVE;
+    }
+
+    if (!isFirstOnPage && used + effectiveNeeded > effectiveCap) {
+      pages.push(currentPage);
+      currentPage = { hasHeader: false, blockIndices: [i] };
+      used = b.totalFirst;
+      isFirstOnPage = false;
+      continue;
+    }
+
+    currentPage.blockIndices.push(i);
+    used += effectiveNeeded;
+    isFirstOnPage = false;
+  }
+  if (currentPage.blockIndices.length > 0) pages.push(currentPage);
+
+  // Step 4: Render pages
+  pages.forEach((pg, pi) => {
+    const div = document.createElement('div');
+    div.className = 'page';
+    div.id = `page${pi + 1}`;
+
+    if (pg.hasHeader) {
+      div.innerHTML = `
+        <div class="header">
+          <img class="avatar" src="${data.avatar}">
+          <div class="author-info">
+            <div class="author-name">${data.authorName}</div>
+            <div class="post-date">${data.postDate}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const lastIdx = pg.blockIndices[pg.blockIndices.length - 1];
+    const lastBlock = normalizedBlocks[lastIdx];
+    if (lastBlock && lastBlock.type === 'image') {
+      div.classList.add('has-bleed');
+    }
+    pg.blockIndices.forEach(bi => {
+      const b = normalizedBlocks[bi];
+      const isLast = bi === lastIdx;
+      const bleed = isLast && b.type === 'image';
+      div.appendChild(buildEl(b, { bleedBottom: bleed }));
+    });
+
+    output.appendChild(div);
+  });
+
+  measure.style.display = 'none';
+  window.__pageCount = pages.length;
+  console.log(`Auto-paginated into ${pages.length} pages`);
+});
+</script>
+</body>
+</html>

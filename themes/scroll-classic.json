@@ -1,0 +1,30 @@
+{
+  "name": "scroll-classic",
+  "displayName": "书卷风（Scroll Classic）",
+  "description": "宣纸色背景 + 楷体标题 + 宋体正文，中式书卷气，适合深度长文",
+  "colors": {
+    "background": "#f5f0e8",
+    "textPrimary": "#3d2e1e",
+    "textSecondary": "#6b3a1f",
+    "accent": "#c9a96e",
+    "muted": "#8b7355"
+  },
+  "fonts": {
+    "title": "'Kaiti SC', 'STKaiti', 'KaiTi', serif",
+    "heading": "'Kaiti SC', 'STKaiti', 'KaiTi', serif",
+    "body": "'Songti SC', 'STSong', 'SimSun', serif"
+  },
+  "sizes": {
+    "title": 48,
+    "heading": 38,
+    "body": 22,
+    "meta": 18,
+    "lineHeight": 1.75,
+    "paragraphGap": 36
+  },
+  "decoration": {
+    "titleUnderline": "thick-gold-line",
+    "headingUnderline": "thin-gold-line",
+    "imageStyle": "rounded-shadow"
+  }
+}

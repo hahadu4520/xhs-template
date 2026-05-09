@@ -1,0 +1,30 @@
+{
+  "name": "minimal-white",
+  "displayName": "极简白（Minimal White）",
+  "description": "纯白背景 + 黑色无衬线字体 + 细金线点缀，性冷淡风，适合科技/商业类内容",
+  "colors": {
+    "background": "#ffffff",
+    "textPrimary": "#1a1a1a",
+    "textSecondary": "#333333",
+    "accent": "#000000",
+    "muted": "#888888"
+  },
+  "fonts": {
+    "title": "'PingFang SC', 'Helvetica Neue', sans-serif",
+    "heading": "'PingFang SC', 'Helvetica Neue', sans-serif",
+    "body": "'PingFang SC', 'Helvetica Neue', sans-serif"
+  },
+  "sizes": {
+    "title": 46,
+    "heading": 34,
+    "body": 22,
+    "meta": 18,
+    "lineHeight": 1.7,
+    "paragraphGap": 32
+  },
+  "decoration": {
+    "titleUnderline": "thin-black-line",
+    "headingUnderline": "none",
+    "imageStyle": "no-radius"
+  }
+}

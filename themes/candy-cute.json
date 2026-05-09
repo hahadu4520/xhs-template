@@ -1,0 +1,30 @@
+{
+  "name": "candy-cute",
+  "displayName": "糖果色少女风（Candy Cute）",
+  "description": "粉色背景 + 圆润字体 + 紫色点缀，少女系/生活方式账号风格",
+  "colors": {
+    "background": "#fff5f7",
+    "textPrimary": "#4a3a4f",
+    "textSecondary": "#8b5a8c",
+    "accent": "#e89cb8",
+    "muted": "#b89cb8"
+  },
+  "fonts": {
+    "title": "'PingFang SC', 'Hiragino Sans GB', sans-serif",
+    "heading": "'PingFang SC', 'Hiragino Sans GB', sans-serif",
+    "body": "'PingFang SC', 'Hiragino Sans GB', sans-serif"
+  },
+  "sizes": {
+    "title": 46,
+    "heading": 34,
+    "body": 22,
+    "meta": 18,
+    "lineHeight": 1.8,
+    "paragraphGap": 36
+  },
+  "decoration": {
+    "titleUnderline": "wavy-pink-line",
+    "headingUnderline": "dot-pattern",
+    "imageStyle": "extra-rounded-shadow"
+  }
+}

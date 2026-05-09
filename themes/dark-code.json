@@ -1,0 +1,30 @@
+{
+  "name": "dark-code",
+  "displayName": "暗色码农风（Dark Code）",
+  "description": "深灰背景 + 等宽字体 + 青绿色点缀，程序员/技术博客风格，适合 AI/开发类内容",
+  "colors": {
+    "background": "#1a1a1a",
+    "textPrimary": "#e4e4e4",
+    "textSecondary": "#ffffff",
+    "accent": "#50c878",
+    "muted": "#8a8a8a"
+  },
+  "fonts": {
+    "title": "'JetBrains Mono', 'SF Mono', 'Menlo', monospace",
+    "heading": "'JetBrains Mono', 'SF Mono', 'Menlo', monospace",
+    "body": "'PingFang SC', 'Helvetica Neue', sans-serif"
+  },
+  "sizes": {
+    "title": 44,
+    "heading": 32,
+    "body": 22,
+    "meta": 16,
+    "lineHeight": 1.7,
+    "paragraphGap": 32
+  },
+  "decoration": {
+    "titleUnderline": "thick-accent-line",
+    "headingUnderline": "left-bar",
+    "imageStyle": "rounded-shadow"
+  }
+}
