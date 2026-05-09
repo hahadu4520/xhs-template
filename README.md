@@ -4,6 +4,8 @@ Turn any Markdown article into a series of Xiaohongshu (RED, 小红书) image po
 
 5 built-in visual themes. Pick one during setup, or create your own.
 
+![5 themes preview](docs/themes-preview.png)
+
 [中文文档](#中文文档)
 
 ---
@@ -22,13 +24,13 @@ The auto-paginator measures every block in real CSS and splits the article into 
 
 Each theme defines fonts, colors, sizes, and decorative styles. Same article, different theme = completely different look.
 
-| Theme | Style | Best for |
-|---|---|---|
-| `scroll-classic` | Rice paper + Kaiti/Songti + gold lines | Long-form essays, Chinese literature feel |
-| `minimal-white` | Pure white + sans-serif + thin lines | Tech, business, product reviews |
-| `dark-code` | Dark gray + monospace title + green accent | Engineering, AI, coding tutorials |
-| `candy-cute` | Pink + rounded + purple accent | Lifestyle, beauty, soft topics |
-| `retro-magazine` | Beige + serif + red accent | Vintage editorial, cultural commentary |
+| Theme | Style | Best for | Preview |
+|---|---|---|---|
+| `scroll-classic` | Rice paper + Kaiti/Songti + gold lines | Long-form essays, Chinese literature feel | [view](docs/preview-scroll-classic.png) |
+| `minimal-white` | Pure white + sans-serif + thin lines | Tech, business, product reviews | [view](docs/preview-minimal-white.png) |
+| `dark-code` | Dark gray + monospace title + green accent | Engineering, AI, coding tutorials | [view](docs/preview-dark-code.png) |
+| `candy-cute` | Pink + rounded + purple accent | Lifestyle, beauty, soft topics | [view](docs/preview-candy-cute.png) |
+| `retro-magazine` | Beige + serif + red accent | Vintage editorial, cultural commentary | [view](docs/preview-retro-magazine.png) |
 
 ## Quick start
 
